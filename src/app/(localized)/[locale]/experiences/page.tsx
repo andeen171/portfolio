@@ -5,10 +5,9 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { getProfile } from '@/lib/getProfile';
 import { pageMetadata } from '@/lib/metadata';
 import type { AppLocale } from '@/lib/profile';
-import { client } from '@/sanity/lib/client';
+import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import { listExperiencesQuery } from '@/sanity/queries';
 
-const options = { next: { revalidate: 16800 } };
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -19,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ExperiencesPage({ params }: Props) {
   const { locale } = await params;
-  const experiences = await client.fetch(listExperiencesQuery, {}, options);
+  const experiences = await client.fetch(listExperiencesQuery, {}, sanityFetchOptions);
   const [t, tMeta, profile] = await Promise.all([
     getTranslations('experiences'),
     getTranslations('meta'),

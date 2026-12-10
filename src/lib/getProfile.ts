@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { type AppLocale, type Profile, resolveProfile } from '@/lib/profile';
-import { client } from '@/sanity/lib/client';
+import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import { profileQuery } from '@/sanity/queries';
 
 /**
@@ -9,6 +9,6 @@ import { profileQuery } from '@/sanity/queries';
  * site's content.
  */
 export const getProfile = cache(async (locale: AppLocale): Promise<Profile> => {
-  const raw = await client.fetch(profileQuery, {}, { next: { revalidate: 16800 } });
+  const raw = await client.fetch(profileQuery, {}, sanityFetchOptions);
   return resolveProfile(raw, locale);
 });
