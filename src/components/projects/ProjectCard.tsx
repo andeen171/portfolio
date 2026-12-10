@@ -23,6 +23,9 @@ import TechChips from './TechChips';
 type Project = ListProjectsQueryResult[number];
 type Locale = 'en-US' | 'pt-BR';
 
+/** Chips shown before the rest of the stack folds behind a "+N". */
+const TECH_CHIPS = 6;
+
 interface ProjectCardProps {
   project: Project;
   /** h3 under a page's h2 year headings, h4 under a home section's h3 years. */
@@ -164,7 +167,7 @@ export default function ProjectCard({ project, titleAs: Title = 'h3' }: ProjectC
             className="mt-3"
           />
 
-          <TechChips skills={project.skills} label={t('stack')} className="mt-4" />
+          <TechChips skills={project.skills} label={t('stack')} max={TECH_CHIPS} className="mt-4" />
 
           {(demo || repo) && (
             <div className="mt-auto flex flex-wrap gap-2 pt-5">

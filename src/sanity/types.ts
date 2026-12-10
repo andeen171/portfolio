@@ -422,7 +422,7 @@ export type ListProjectsQueryResult = Array<{
 
 // Source: src/sanity/queries.ts
 // Variable: previewProjectsQuery
-// Query: *[_type == "project"] {    ...,    skills[]->  } | order(date desc)[0..2]
+// Query: *[_type == "project" && classified != true] {    ...,    skills[]->  } | order(date desc)[0..2]
 export type PreviewProjectsQueryResult = Array<{
   _id: string;
   _type: 'project';
@@ -668,7 +668,7 @@ import '@sanity/client';
 declare module '@sanity/client' {
   interface SanityQueries {
     '\n  *[_type == "project"] {\n    ...,\n    skills[]->\n  } | order(date desc)\n': ListProjectsQueryResult;
-    '\n  *[_type == "project"] {\n    ...,\n    skills[]->\n  } | order(date desc)[0..2]\n': PreviewProjectsQueryResult;
+    '\n  *[_type == "project" && classified != true] {\n    ...,\n    skills[]->\n  } | order(date desc)[0..2]\n': PreviewProjectsQueryResult;
     '\n  *[_type == "experience"] {\n    ...,\n    skills[]->{ _id, name }\n  } | order(endDate desc)\n': ListExperiencesQueryResult;
     '\n  *[_type == "experience"] {\n    ...,\n    skills[]->{ _id, name }\n  } | order(endDate desc)[0..2]\n': PreviewExperiencesQueryResult;
     '\n  {\n    "current": *[_type == "experience" && !defined(endDate)] | order(startDate desc) {\n      _id,\n      title,\n      company,\n      startDate\n    },\n    "careerStart": *[_type == "experience"] | order(startDate asc)[0].startDate,\n    "projectCount": count(*[_type == "project"]),\n    "skillCount": count(*[_type == "skill"]),\n    "companyCount": count(array::unique(*[_type == "experience"].company))\n  }\n': HeroQueryResult;

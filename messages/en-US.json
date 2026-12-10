@@ -196,6 +196,10 @@
       "closed": "Closed source · [[Tatakae]]"
     }
   },
+  "techChips": {
+    "more": "{count, plural, one {Show # more technology} other {Show # more technologies}}",
+    "less": "Show fewer technologies"
+  },
   "experiences": {
     "title": "Experience",
     "eyebrow": "experiences",

@@ -9,10 +9,14 @@ import { RedactedText } from '@/components/tatakae/Redacted';
 import { useHold } from '@/lib/useHold';
 import { cn } from '@/lib/utils';
 import { useDossier } from '@/store';
+import ExpandableText from './ExpandableText';
 import TechChips from './TechChips';
 
 /** How long the cover has to be held down to decrypt the file. */
 const HOLD_MS = 1400;
+
+/** Chips shown before the rest of the stack folds away. */
+const TECH_CHIPS = 6;
 
 interface ClassifiedProjectCardProps {
   name: string;
@@ -41,6 +45,7 @@ export default function ClassifiedProjectCard({
   titleAs: Title = 'h3',
 }: ClassifiedProjectCardProps) {
   const t = useTranslations('projects.classified');
+  const tProjects = useTranslations('projects');
   const { tatakae } = useProfile();
   const rawKey = tatakae.files.find((file) => file.codename === fileKey)?.accessKey ?? '';
   const accessKey = clueKey(rawKey);
@@ -136,15 +141,16 @@ export default function ClassifiedProjectCard({
             {t('status')}
           </p>
 
-          <div className="mt-3 space-y-3 leading-relaxed text-pretty text-ctp-subtext1">
-            {paragraphs.map((paragraph) => (
-              <p key={paragraph}>
-                <RedactedText text={paragraph} />
-              </p>
-            ))}
-          </div>
+          <ExpandableText
+            paragraphs={paragraphs}
+            lines={3}
+            moreLabel={tProjects('readMore')}
+            lessLabel={tProjects('showLess')}
+            renderParagraph={(paragraph) => <RedactedText text={paragraph} />}
+            className="mt-3"
+          />
 
-          <TechChips skills={skills} label={t('stack')} className="mt-4" />
+          <TechChips skills={skills} label={t('stack')} max={TECH_CHIPS} className="mt-4" />
 
           <p className="mt-auto flex items-center gap-2 pt-5 font-nf text-[0.6875rem] text-ctp-overlay1 latte:text-ctp-subtext1">
             <LockClosedIcon aria-hidden="true" className="size-3.5" />
