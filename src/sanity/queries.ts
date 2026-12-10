@@ -8,8 +8,10 @@ export const listProjectsQuery = defineQuery(`
   } | order(date desc)
 `);
 
+// The home preview leaves classified projects out: they're an easter egg for
+// whoever goes looking on the projects page.
 export const previewProjectsQuery = defineQuery(`
-  *[_type == "project"] {
+  *[_type == "project" && classified != true] {
     ...,
     skills[]->
   } | order(date desc)[0..2]

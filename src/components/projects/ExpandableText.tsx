@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronDownIcon } from '@heroicons/react/20/solid';
-import { useEffect, useId, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 // Body copy is text-sm on a 1.5rem line; the pre-hydration clamp uses it.
@@ -13,6 +13,8 @@ interface ExpandableTextProps {
   lines?: number;
   moreLabel: string;
   lessLabel: string;
+  /** How a paragraph renders; plain text by default. */
+  renderParagraph?: (paragraph: string) => ReactNode;
   className?: string;
 }
 
@@ -29,10 +31,12 @@ export default function ExpandableText({
   lines = 3,
   moreLabel,
   lessLabel,
+  renderParagraph = (paragraph) => paragraph,
   className,
 }: ExpandableTextProps) {
   const id = useId();
   const innerRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const [fullHeight, setFullHeight] = useState<number | null>(null);
   const [collapsedHeight, setCollapsedHeight] = useState(0);
   const [expanded, setExpanded] = useState(false);
@@ -73,12 +77,32 @@ export default function ExpandableText({
   const canExpand = measured && fullHeight > collapsedHeight + 2;
   const clipped = !measured || (canExpand && !expanded);
 
+  // Tabbing onto something below the fold (a censored word you can peek at)
+  // opens the text, so focus never lands out of sight.
+  useEffect(() => {
+    const box = boxRef.current;
+    const inner = innerRef.current;
+    if (!box || !inner || !clipped || !canExpand) return;
+    const onFocusIn = (event: FocusEvent) => {
+      // Measured against the text, which moves with any scroll the focus causes.
+      const target = event.target as HTMLElement;
+      const bottom = target.getBoundingClientRect().bottom - inner.getBoundingClientRect().top;
+      if (bottom > collapsedHeight) {
+        box.scrollTop = 0;
+        setExpanded(true);
+      }
+    };
+    box.addEventListener('focusin', onFocusIn);
+    return () => box.removeEventListener('focusin', onFocusIn);
+  }, [clipped, canExpand, collapsedHeight]);
+
   if (paragraphs.length === 0) return null;
 
   return (
     <div className={className}>
       <div
         id={id}
+        ref={boxRef}
         style={
           measured
             ? { height: clipped ? collapsedHeight : fullHeight }
@@ -95,7 +119,7 @@ export default function ExpandableText({
           {paragraphs.map((paragraph, index) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: a static list whose paragraphs may repeat
             <p key={index} className="whitespace-pre-line">
-              {paragraph}
+              {renderParagraph(paragraph)}
             </p>
           ))}
         </div>
