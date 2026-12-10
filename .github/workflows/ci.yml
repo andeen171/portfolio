@@ -17,12 +17,12 @@ jobs:
     name: Lint and types
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Enable Corepack (Yarn 4)
         run: corepack enable
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: yarn
@@ -35,5 +35,9 @@ jobs:
       - name: Lint and format
         run: yarn biome ci .
 
+      # `next typegen` loads next.config.mjs, which validates the Sanity env
+      # vars. Type checking needs none of them.
       - name: Type check
         run: yarn typecheck
+        env:
+          SKIP_ENV_VALIDATION: '1'
