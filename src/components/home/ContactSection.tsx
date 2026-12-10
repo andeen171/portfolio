@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon } from '@heroicons/react/20/solid';
+import { ArrowUpRightIcon, DocumentArrowDownIcon, EnvelopeIcon } from '@heroicons/react/20/solid';
 import { useTranslations } from 'next-intl';
 import SectionHeading from '@/components/ui/SectionHeading';
 import type { Profile, SocialPlatform } from '@/lib/profile';
@@ -78,6 +78,45 @@ export default function ContactSection({ profile }: { profile: Profile }) {
               <p className="max-w-2xl text-lg leading-relaxed text-pretty text-ctp-text sm:text-xl">
                 {profile.contactInvite}
               </p>
+            </>
+          )}
+
+          {(profile.email || profile.resumeUrl) && (
+            <>
+              <Prompt cwd={cwd} command="cat contact.txt" />
+              <div className="flex flex-wrap gap-3">
+                {profile.email && (
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="group inline-flex min-h-12 items-center gap-3 rounded-xl bg-ctp-base/60 px-4 py-3 ring-1 ring-ctp-surface1 transition hover:-translate-y-0.5 hover:ring-ctp-green/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <EnvelopeIcon aria-hidden="true" className="size-5 shrink-0 text-ctp-green" />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-ctp-text">{t('email')}</span>
+                      <span className="block break-all font-nf text-xs text-ctp-subtext0 latte:text-ctp-subtext1">
+                        {profile.email}
+                      </span>
+                    </span>
+                  </a>
+                )}
+                {profile.resumeUrl && (
+                  <a
+                    href={`${profile.resumeUrl}?dl=`}
+                    className="group inline-flex min-h-12 items-center gap-3 rounded-xl bg-ctp-base/60 px-4 py-3 ring-1 ring-ctp-surface1 transition hover:-translate-y-0.5 hover:ring-ctp-peach/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <DocumentArrowDownIcon
+                      aria-hidden="true"
+                      className="size-5 shrink-0 text-ctp-peach"
+                    />
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-ctp-text">{t('resume')}</span>
+                      <span className="block font-nf text-xs text-ctp-subtext0 latte:text-ctp-subtext1">
+                        {t('resumeFile')}
+                      </span>
+                    </span>
+                  </a>
+                )}
+              </div>
             </>
           )}
 

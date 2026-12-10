@@ -85,6 +85,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         url: home,
         jobTitle: profile.jobTitle || undefined,
         description: profile.seoDescription || undefined,
+        email: profile.email ? `mailto:${profile.email}` : undefined,
         sameAs: profile.socials.map((social) => social.url),
         knowsAbout: profile.knowsAbout,
         homeLocation: location.city

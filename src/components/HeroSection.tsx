@@ -1,4 +1,9 @@
-import { ArrowDownIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
+import {
+  ArrowDownIcon,
+  ChevronDownIcon,
+  DocumentArrowDownIcon,
+  EnvelopeIcon,
+} from '@heroicons/react/20/solid';
 import { useTranslations } from 'next-intl';
 import AnchorLink from '@/components/home/AnchorLink';
 import HeroStats, { type HeroStat } from '@/components/home/HeroStats';
@@ -137,6 +142,15 @@ export default function HeroSection({ hero, profile }: HeroSectionProps) {
                 className="size-4 transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none"
               />
             </AnchorLink>
+            {profile.resumeUrl && (
+              <a
+                href={`${profile.resumeUrl}?dl=`}
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-ctp-mantle/60 px-5 font-semibold text-ctp-text ring-1 ring-ctp-surface1 backdrop-blur-md transition hover:-translate-y-0.5 hover:ring-ctp-lavender/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:hover:translate-y-0"
+              >
+                <DocumentArrowDownIcon aria-hidden="true" className="size-4" />
+                {t('resume')}
+              </a>
+            )}
             {heroSocials.map(({ platform, url }) => {
               const { name, Icon } = SOCIAL_NETWORKS[platform];
               return (
@@ -155,6 +169,12 @@ export default function HeroSection({ hero, profile }: HeroSectionProps) {
                 </a>
               );
             })}
+            {profile.email && (
+              <a href={`mailto:${profile.email}`} title={profile.email} className={iconButton}>
+                <EnvelopeIcon aria-hidden="true" className="size-5" />
+                <span className="sr-only">{tContact('emailLabel', { name: firstName })}</span>
+              </a>
+            )}
           </div>
 
           {stats.length > 0 && (

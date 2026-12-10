@@ -62,6 +62,10 @@ export interface Profile {
   };
   contactTitle: string;
   contactInvite: string;
+  /** Empty when none is set. */
+  email: string;
+  /** The résumé PDF in the visitor's language, else the other one; empty when none. */
+  resumeUrl: string;
   socials: SocialProfile[];
   intros: Record<IntroSection, { title: string; lede: string }>;
   seoDescription: string;
@@ -169,6 +173,9 @@ export function resolveProfile(raw: ProfileQueryResult, locale: AppLocale): Prof
     },
     contactTitle: text(raw?.contactTitle),
     contactInvite: text(raw?.contactInvite),
+    email: raw?.email?.trim() ?? '',
+    resumeUrl:
+      raw?.resume?.[KEYS[locale] as 'en' | 'pt'] ?? raw?.resume?.en ?? raw?.resume?.pt ?? '',
     socials: (raw?.socials ?? []).flatMap((social) =>
       social.platform && PLATFORMS.has(social.platform) && social.url
         ? [

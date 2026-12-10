@@ -30,13 +30,18 @@
       },
       "scroll": "rolar",
       "scrollLabel": "Ir para a seção Sobre",
-      "socialLabel": "{name} no {network}"
+      "socialLabel": "{name} no {network}",
+      "resume": "Currículo"
     }
   },
   "contact": {
     "eyebrow": "contato",
     "channels": "Onde me encontrar",
-    "newTab": "(abre em uma nova aba)"
+    "newTab": "(abre em uma nova aba)",
+    "email": "E-mail",
+    "emailLabel": "Mandar e-mail para {name}",
+    "resume": "Baixar currículo",
+    "resumeFile": "Currículo (PDF)"
   },
   "about": {
     "eyebrow": "sobre",

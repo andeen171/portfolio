@@ -30,13 +30,18 @@
       },
       "scroll": "scroll",
       "scrollLabel": "Scroll to the About section",
-      "socialLabel": "{name} on {network}"
+      "socialLabel": "{name} on {network}",
+      "resume": "Résumé"
     }
   },
   "contact": {
     "eyebrow": "contact",
     "channels": "Where to find me",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "email": "Email",
+    "emailLabel": "Email {name}",
+    "resume": "Download résumé",
+    "resumeFile": "Résumé (PDF)"
   },
   "about": {
     "eyebrow": "about",

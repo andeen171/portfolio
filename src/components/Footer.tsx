@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpIcon, ArrowUpRightIcon } from '@heroicons/react/20/solid';
+import { ArrowUpIcon, ArrowUpRightIcon, EnvelopeIcon } from '@heroicons/react/20/solid';
 import { CommandLineIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useId } from 'react';
@@ -37,6 +37,7 @@ function ColumnTitle({ id, children }: { id: string; children: ReactNode }) {
 const Footer: React.FC = () => {
   const t = useTranslations('footer');
   const tNav = useTranslations('navigation');
+  const tContact = useTranslations('contact');
   const profile = useProfile();
   const setOpen = useCommandPalette((state) => state.setOpen);
   const sitemapId = useId();
@@ -199,6 +200,28 @@ const Footer: React.FC = () => {
                   </li>
                 );
               })}
+              {profile.email && (
+                <li>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className={cn(
+                      'group -mx-2 flex items-center gap-3 rounded-md px-2 py-1.5 text-sm transition-colors',
+                      focusRing
+                    )}
+                  >
+                    <EnvelopeIcon
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-ctp-subtext0 transition-colors group-hover:text-ctp-green"
+                    />
+                    <span className="text-ctp-subtext1 transition-colors group-hover:text-ctp-text">
+                      {tContact('email')}
+                    </span>
+                    <span className="min-w-0 truncate font-nf text-xs text-ctp-subtext0 latte:text-ctp-subtext1">
+                      {profile.email}
+                    </span>
+                  </a>
+                </li>
+              )}
             </ul>
           </section>
         </div>
