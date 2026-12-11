@@ -309,12 +309,43 @@ export const profile = defineType({
       description: 'The paragraph in the contact terminal.',
     }),
     defineField({
+      name: 'email',
+      title: 'Contact email',
+      type: 'string',
+      group: 'contact',
+      description: 'Shown in the contact section, the hero and the footer as a mailto link.',
+      validation: (Rule) => Rule.email(),
+    }),
+    defineField({
+      name: 'resume',
+      title: 'Résumé (PDF)',
+      type: 'object',
+      group: 'contact',
+      description:
+        'One PDF per language. A visitor gets their own language, or the other one when only one is uploaded.',
+      options: { collapsible: true, collapsed: false },
+      fields: [
+        defineField({
+          name: 'en',
+          title: 'English',
+          type: 'file',
+          options: { accept: 'application/pdf' },
+        }),
+        defineField({
+          name: 'pt',
+          title: 'Português',
+          type: 'file',
+          options: { accept: 'application/pdf' },
+        }),
+      ],
+    }),
+    defineField({
       name: 'socials',
       title: 'Social profiles',
       type: 'array',
       group: 'contact',
       description:
-        'In display order. Listed in the footer, the command palette and structured data. No email on purpose.',
+        'In display order. Listed in the footer, the command palette and structured data.',
       of: [
         defineArrayMember({
           type: 'object',

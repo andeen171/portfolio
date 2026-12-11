@@ -102,6 +102,8 @@ export const profileQuery = defineQuery(`
     },
     contactTitle,
     contactInvite,
+    email,
+    "resume": { "en": resume.en.asset->url, "pt": resume.pt.asset->url },
     socials[] { _key, platform, url, handle, blurb, inContact, inHero },
     projectsIntro,
     experiencesIntro,
