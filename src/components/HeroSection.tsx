@@ -28,7 +28,7 @@ const reveal =
   'transition-[opacity,translate] duration-700 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none';
 
 const iconButton =
-  'inline-flex size-12 items-center justify-center rounded-full bg-ctp-mantle/60 text-ctp-subtext1 ring-1 ring-ctp-surface1 backdrop-blur-md transition hover:-translate-y-0.5 hover:text-ctp-text hover:ring-ctp-lavender/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:hover:translate-y-0';
+  'inline-flex size-11 items-center justify-center rounded-full bg-ctp-mantle/60 text-ctp-subtext1 ring-1 ring-ctp-surface1 backdrop-blur-md transition hover:-translate-y-0.5 hover:text-ctp-text hover:ring-ctp-lavender/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:hover:translate-y-0 sm:size-12';
 
 interface HeroSectionProps {
   hero: HeroQueryResult | null;
@@ -131,10 +131,17 @@ export default function HeroSection({ hero, profile }: HeroSectionProps) {
             <RedactedText text={profile.lead} />
           </p>
 
-          <div className={cn(reveal, 'mt-8 flex flex-wrap items-center gap-3 delay-[400ms]')}>
+          {/* Two groups, so on a narrow phone the icon links wrap together instead of
+              leaving the last one alone on a second row. */}
+          <div
+            className={cn(
+              reveal,
+              'mt-8 flex flex-wrap items-center gap-x-2 gap-y-3 delay-[400ms] sm:gap-x-3'
+            )}
+          >
             <AnchorLink
               to="projects"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-ctp-text px-6 font-semibold text-ctp-base shadow-lg shadow-ctp-lavender/20 ring-ctp-lavender/40 transition hover:shadow-ctp-lavender/40 hover:ring-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base"
+              className="group inline-flex h-11 items-center gap-2 rounded-full bg-ctp-text px-4 text-sm font-semibold text-ctp-base shadow-lg shadow-ctp-lavender/20 ring-ctp-lavender/40 transition hover:shadow-ctp-lavender/40 hover:ring-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender focus-visible:ring-offset-2 focus-visible:ring-offset-ctp-base sm:h-12 sm:px-6 sm:text-base"
             >
               {t('exploreProjects')}
               <ArrowDownIcon
@@ -145,36 +152,38 @@ export default function HeroSection({ hero, profile }: HeroSectionProps) {
             {profile.resumeUrl && (
               <a
                 href={`${profile.resumeUrl}?dl=`}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-ctp-mantle/60 px-5 font-semibold text-ctp-text ring-1 ring-ctp-surface1 backdrop-blur-md transition hover:-translate-y-0.5 hover:ring-ctp-lavender/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:hover:translate-y-0"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-ctp-mantle/60 px-4 text-sm font-semibold text-ctp-text ring-1 ring-ctp-surface1 backdrop-blur-md transition hover:-translate-y-0.5 hover:ring-ctp-lavender/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ctp-lavender motion-reduce:hover:translate-y-0 sm:h-12 sm:px-5 sm:text-base"
               >
                 <DocumentArrowDownIcon aria-hidden="true" className="size-4" />
                 {t('resume')}
               </a>
             )}
-            {heroSocials.map(({ platform, url }) => {
-              const { name, Icon } = SOCIAL_NETWORKS[platform];
-              return (
-                <a
-                  key={platform}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={name}
-                  className={iconButton}
-                >
-                  <Icon className="size-5" />
-                  <span className="sr-only">
-                    {t('socialLabel', { name: firstName, network: name })} {tContact('newTab')}
-                  </span>
+            <div className="flex items-center gap-2 sm:gap-3">
+              {heroSocials.map(({ platform, url }) => {
+                const { name, Icon } = SOCIAL_NETWORKS[platform];
+                return (
+                  <a
+                    key={platform}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={name}
+                    className={iconButton}
+                  >
+                    <Icon className="size-5" />
+                    <span className="sr-only">
+                      {t('socialLabel', { name: firstName, network: name })} {tContact('newTab')}
+                    </span>
+                  </a>
+                );
+              })}
+              {profile.email && (
+                <a href={`mailto:${profile.email}`} title={profile.email} className={iconButton}>
+                  <EnvelopeIcon aria-hidden="true" className="size-5" />
+                  <span className="sr-only">{tContact('emailLabel', { name: firstName })}</span>
                 </a>
-              );
-            })}
-            {profile.email && (
-              <a href={`mailto:${profile.email}`} title={profile.email} className={iconButton}>
-                <EnvelopeIcon aria-hidden="true" className="size-5" />
-                <span className="sr-only">{tContact('emailLabel', { name: firstName })}</span>
-              </a>
-            )}
+              )}
+            </div>
           </div>
 
           {stats.length > 0 && (

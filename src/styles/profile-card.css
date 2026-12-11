@@ -1,0 +1,147 @@
+/*
+  The About card (ProfileCard). It tilts like a skill card, reading the same
+  custom properties TiltCard publishes (`--pointer-x` / `-y`, `--rotate-x` /
+  `-y`, all registered in skill-card.css) and the same `data-active` switch,
+  but its foil is its own, so it never reads as one more card from the deck:
+
+  - a scanline aurora over the art: the site's teal-to-peach gradient wheeling
+    around the pointer, cut into fine horizontal lines like an old terminal;
+  - a 戦 seal stamped in the art's corner that catches the light;
+  - a soft glow around the frame and a glare that follows the pointer.
+*/
+
+.profile-card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --scale: 1;
+
+  --aurora:
+    var(--catppuccin-color-teal), var(--catppuccin-color-sky), var(--catppuccin-color-lavender),
+    var(--catppuccin-color-mauve), var(--catppuccin-color-pink), var(--catppuccin-color-peach),
+    var(--catppuccin-color-teal);
+
+  /* A bigger card than a skill's, so a gentler tilt. */
+  transform: perspective(1100px) rotateX(calc(var(--rotate-x) * 0.7))
+    rotateY(calc(var(--rotate-y) * 0.7)) scale(var(--scale));
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.profile-card[data-active] {
+  --scale: 1.02;
+  z-index: 10;
+  box-shadow:
+    0 24px 48px -20px rgb(0 0 0 / 0.6),
+    0 0 42px -10px color-mix(in oklab, var(--catppuccin-color-mauve) 55%, transparent);
+}
+
+/* While a mouse is steering, follow it closely instead of easing behind it. */
+.profile-card[data-tracking] {
+  transition-duration: 0.12s, 0.4s;
+}
+
+.profile-card__art img {
+  transition: transform 0.7s ease-out;
+}
+
+.profile-card[data-active] .profile-card__art img {
+  transform: scale(1.04);
+}
+
+/* ── Scanline aurora ──────────────────────────────────────────────────────── */
+
+.profile-card__aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from calc(var(--rotate-y) * 10) at var(--pointer-x) var(--pointer-y),
+    var(--aurora)
+  );
+  mix-blend-mode: soft-light;
+  /* A spotlight around the pointer, cut into 1px lines every 3px. */
+  -webkit-mask-image:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), #000 0%, transparent 72%),
+    repeating-linear-gradient(0deg, #000 0 1px, rgb(0 0 0 / 0.35) 1px 3px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), #000 0%, transparent 72%),
+    repeating-linear-gradient(0deg, #000 0 1px, rgb(0 0 0 / 0.35) 1px 3px);
+  mask-composite: intersect;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+
+.profile-card[data-active] .profile-card__aurora {
+  opacity: 0.95;
+}
+
+/* ── 戦 seal ──────────────────────────────────────────────────────────────── */
+
+.profile-card__seal {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.4rem;
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(calc(115deg + var(--rotate-y) * 6), var(--aurora));
+  background-size: 200% 200%;
+  background-position: var(--pointer-x) var(--pointer-y);
+  -webkit-background-clip: text;
+  background-clip: text;
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+  transform: translateZ(0) scale(0.94);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.profile-card[data-active] .profile-card__seal {
+  opacity: 0.9;
+  transform: translateZ(0) scale(1);
+}
+
+.profile-card[data-active] .profile-card__symbol {
+  filter: drop-shadow(0 0 6px var(--catppuccin-color-lavender));
+}
+
+/* ── Glare ────────────────────────────────────────────────────────────────── */
+
+.profile-card__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    farthest-corner circle at var(--pointer-x) var(--pointer-y),
+    rgb(255 255 255 / 0.22) 0%,
+    rgb(255 255 255 / 0.06) 30%,
+    transparent 60%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.profile-card[data-active] .profile-card__glare {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-card,
+  .profile-card__art img,
+  .profile-card__seal {
+    transform: none !important;
+    transition: none;
+  }
+}

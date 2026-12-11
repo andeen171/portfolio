@@ -49,9 +49,7 @@
     "readLess": "Show less",
     "rolesLabel": "Some of the hats I wear",
     "card": {
-      "type": "Human — {role}",
       "now": "now",
-      "since": "since {date}",
       "photoAlt": "Illustrated portrait of {name}"
     }
   },

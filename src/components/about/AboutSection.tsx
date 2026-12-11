@@ -44,23 +44,12 @@ const AboutSection: React.FC<AboutSectionProps> = ({ current }) => {
   // the most recent current role (the day job, not the side company); every current one gets a status row.
   const role =
     (getLocalizedValue(current?.[0]?.title ?? undefined, locale) ?? '').trim() || profile.jobTitle;
-  const statuses = (current ?? []).flatMap(({ _id, company, startDate }) => {
+  // The status rows name the company only: when he started is in the
+  // experience timeline right below.
+  const statuses = (current ?? []).flatMap(({ _id, company }) => {
     const name = company?.trim();
     if (!name) return [];
-    // A plain YYYY-MM-DD date: formatted in UTC so the server and the browser
-    // land on the same month whatever their time zones.
-    const startedAt = startDate ? new Date(startDate) : null;
-    const since =
-      startedAt && !Number.isNaN(startedAt.getTime())
-        ? t('card.since', {
-            date: new Intl.DateTimeFormat(locale, {
-              month: 'short',
-              year: 'numeric',
-              timeZone: 'UTC',
-            }).format(startedAt),
-          })
-        : undefined;
-    return [{ key: _id, label: t('card.now'), company: name, since }];
+    return [{ key: _id, label: t('card.now'), company: name }];
   });
 
   // Measure the live text rather than hidden copies: the inner wrapper is
@@ -108,7 +97,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ current }) => {
 
         <ProfileCard
           name={profile.shortName}
-          type={role ? t('card.type', { role }) : ''}
+          type={role}
           statuses={statuses}
           flavor={profile.cardFlavor}
           origin={profile.location.short || profile.location.label}
