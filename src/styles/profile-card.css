@@ -139,9 +139,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .profile-card,
+  .profile-card[data-active],
+  .profile-card[data-active] .profile-card__art img,
+  .profile-card[data-active] .profile-card__seal {
+    transform: none;
+  }
+
+  .profile-card,
   .profile-card__art img,
   .profile-card__seal {
-    transform: none !important;
     transition: none;
   }
 }
