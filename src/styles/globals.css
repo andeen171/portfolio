@@ -5,6 +5,7 @@
 
 @import "tailwindcss";
 @import "./skill-card.css";
+@import "./profile-card.css";
 
 @theme {
   --font-nf: "FiraCode NF", monospace;

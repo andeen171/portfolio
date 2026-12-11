@@ -49,9 +49,7 @@
     "readLess": "Mostrar menos",
     "rolesLabel": "Alguns dos chapéus que uso",
     "card": {
-      "type": "Humano — {role}",
       "now": "agora",
-      "since": "desde {date}",
       "photoAlt": "Retrato ilustrado de {name}"
     }
   },
