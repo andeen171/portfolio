@@ -91,9 +91,7 @@ export default function ProfileCard({
 
         {(type || statuses.length > 0) && (
           <div className="flex flex-col gap-1.5 rounded-md bg-ctp-crust/70 px-3 py-2 font-nf text-[0.6875rem] ring-1 ring-ctp-surface0 latte:bg-ctp-base">
-            {type && (
-              <p className="font-semibold tracking-wide text-ctp-subtext1">{type}</p>
-            )}
+            {type && <p className="font-semibold tracking-wide text-ctp-subtext1">{type}</p>}
             {statuses.map((status) => (
               <p key={status.key} className="flex min-w-0 items-center gap-2.5">
                 <span aria-hidden="true" className="relative flex size-2 shrink-0">
