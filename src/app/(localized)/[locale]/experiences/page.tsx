@@ -8,7 +8,6 @@ import type { AppLocale } from '@/lib/profile';
 import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import { listExperiencesQuery } from '@/sanity/queries';
 
-
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

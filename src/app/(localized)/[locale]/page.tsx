@@ -15,7 +15,6 @@ import {
   previewProjectsQuery,
 } from '@/sanity/queries';
 
-
 // Section ids are a contract: the command palette and the hero's links jump
 // to them. scroll-margin keeps a jumped-to section clear of the fixed header,
 // which grows from 56px to 68px at `sm`.
