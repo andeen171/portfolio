@@ -4,7 +4,11 @@ import { z } from 'zod';
  * Specify your server-side environment variables schema here. This way you can ensure the app isn't
  * built with invalid env vars.
  */
-const server = z.object({});
+const server = z.object({
+  // Signs the Sanity publish webhook (/api/revalidate). Optional: without it the
+  // route refuses every call and pages refresh on their timer only.
+  SANITY_REVALIDATE_SECRET: z.string().min(1).optional(),
+});
 
 /**
  * Specify your client-side environment variables schema here. This way you can ensure the app isn't
@@ -26,6 +30,7 @@ const processEnv = {
   NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
   NEXT_PUBLIC_SANITY_API_VERSION: process.env.NEXT_PUBLIC_SANITY_API_VERSION,
+  SANITY_REVALIDATE_SECRET: process.env.SANITY_REVALIDATE_SECRET,
 };
 
 // Don't touch the part below

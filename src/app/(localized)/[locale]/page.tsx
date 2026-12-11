@@ -6,7 +6,7 @@ import ProjectsSection from '@/components/projects/ProjectsSection';
 import SkillsSection from '@/components/skills/SkillsSection';
 import { getProfile } from '@/lib/getProfile';
 import type { AppLocale } from '@/lib/profile';
-import { client } from '@/sanity/lib/client';
+import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import {
   heroQuery,
   listSkillCategoriesQuery,
@@ -15,7 +15,6 @@ import {
   previewProjectsQuery,
 } from '@/sanity/queries';
 
-const options = { next: { revalidate: 16800 } };
 
 // Section ids are a contract: the command palette and the hero's links jump
 // to them. scroll-margin keeps a jumped-to section clear of the fixed header,
@@ -26,11 +25,11 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const [profile, hero, experiences, projects, skills, skillCategories] = await Promise.all([
     getProfile(locale as AppLocale),
-    client.fetch(heroQuery, {}, options),
-    client.fetch(previewExperiencesQuery, {}, options),
-    client.fetch(previewProjectsQuery, {}, options),
-    client.fetch(listSkillsQuery, {}, options),
-    client.fetch(listSkillCategoriesQuery, {}, options),
+    client.fetch(heroQuery, {}, sanityFetchOptions),
+    client.fetch(previewExperiencesQuery, {}, sanityFetchOptions),
+    client.fetch(previewProjectsQuery, {}, sanityFetchOptions),
+    client.fetch(listSkillsQuery, {}, sanityFetchOptions),
+    client.fetch(listSkillCategoriesQuery, {}, sanityFetchOptions),
   ]);
 
   return (
