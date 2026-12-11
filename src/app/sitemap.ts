@@ -1,14 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { getPathname, routing } from '@/i18n/routing';
+import { SITE_URL } from '@/lib/social';
 
-const SITE = 'https://anderson-lopes.dev.br';
 const PAGES = ['/', '/skills', '/projects', '/experiences'] as const;
 
 type Locale = (typeof routing.locales)[number];
 
 /** Absolute URL of a page in a locale, prefixed the way the router prefixes
  *  it (the default locale has none). */
-const url = (href: string, locale: Locale) => `${SITE}${getPathname({ href, locale })}`;
+const url = (href: string, locale: Locale) => `${SITE_URL}${getPathname({ href, locale })}`;
 
 /**
  * Every page in every locale, each listing its translations so search
