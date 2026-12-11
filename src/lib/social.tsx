@@ -49,4 +49,6 @@ export const SOCIAL_NETWORKS = {
   { name: string; Icon: (props: IconProps) => ReactNode }
 >;
 
-export const SITE_URL = 'https://anderson-lopes.dev.br';
+/** The site's primary host. The apex domain redirects here, so canonical,
+ *  hreflang, sitemap and structured data must use it too. */
+export const SITE_URL = 'https://www.anderson-lopes.dev.br';

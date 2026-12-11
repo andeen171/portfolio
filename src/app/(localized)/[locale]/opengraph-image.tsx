@@ -84,7 +84,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   // The name on two lines: the first name, then the rest.
   const [first = '', ...rest] = profile.fullName.split(' ');
   const nameLines = [first, rest.join(' ')].filter(Boolean);
-  const domain = new URL(SITE_URL).host;
+  const domain = new URL(SITE_URL).host.replace(/^www\./, '');
 
   const fontDir = join(process.cwd(), 'src/assets/fonts');
   const [regular, bold] = await Promise.all([
