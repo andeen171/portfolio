@@ -92,6 +92,11 @@ export const listSkillsQuery = defineQuery(`
   } | order(category->order asc, name asc)
 `);
 
+// Just the logos, for the home: its skills section loads them after the page.
+export const skillLogosQuery = defineQuery(`
+  *[_type == "skill"] { _id, "svgCode": coalesce(svgCode, category->fallbackSvgCode) }
+`);
+
 export const listSkillCategoriesQuery = defineQuery(`
   *[ _type == "skillCategory"] | order(order asc)
 `);

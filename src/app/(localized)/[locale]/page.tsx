@@ -45,7 +45,13 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
         <ExperiencesSection experiences={experiences} intro={profile.intros.experiences} />
       </section>
       <section id="skills" className={anchor}>
-        <SkillsSection skills={skills} categories={skillCategories} />
+        {/* The deck goes out without its logos, the bulk of its weight: the
+            section fetches them after load (useSkillLogos). /skills keeps
+            them inline, since there the cards are the first thing you see. */}
+        <SkillsSection
+          skills={skills.map((skill) => ({ ...skill, svgCode: null }))}
+          categories={skillCategories}
+        />
       </section>
       <section id="contact" className={anchor}>
         <ContactSection profile={profile} />

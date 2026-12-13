@@ -562,6 +562,14 @@ export type ListSkillsQueryResult = Array<{
 }>;
 
 // Source: src/sanity/queries.ts
+// Variable: skillLogosQuery
+// Query: *[_type == "skill"] { _id, "svgCode": coalesce(svgCode, category->fallbackSvgCode) }
+export type SkillLogosQueryResult = Array<{
+  _id: string;
+  svgCode: string | null;
+}>;
+
+// Source: src/sanity/queries.ts
 // Variable: listSkillCategoriesQuery
 // Query: *[ _type == "skillCategory"] | order(order asc)
 export type ListSkillCategoriesQueryResult = Array<{
@@ -688,6 +696,7 @@ declare module '@sanity/client' {
     '\n  *[_type == "experience"] {\n    ...,\n    skills[]->{ _id, name }\n  } | order(endDate desc)[0..2]\n': PreviewExperiencesQueryResult;
     '\n  {\n    "current": *[_type == "experience" && !defined(endDate)] | order(startDate desc) {\n      _id,\n      title,\n      company,\n      startDate\n    },\n    "careerStart": *[_type == "experience"] | order(startDate asc)[0].startDate,\n    "projectCount": count(*[_type == "project"]),\n    "skillCount": count(*[_type == "skill"]),\n    "companyCount": count(array::unique(*[_type == "experience"].company))\n  }\n': HeroQueryResult;
     '\n  *[_type == "skill"] {\n    _id,\n    name,\n    accentColor,\n    tags,\n    proficiency,\n    yearsOfExperience,\n    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),\n    "flavorText": select(count(flavorText[_key == $lang && value != ""]) > 0 => flavorText[_key == $lang], flavorText[value != ""][0..0]),\n    "svgCode": coalesce(svgCode, category->fallbackSvgCode),\n    category->{\n      _id,\n      accentColor,\n      "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0])\n    }\n  } | order(category->order asc, name asc)\n': ListSkillsQueryResult;
+    '\n  *[_type == "skill"] { _id, "svgCode": coalesce(svgCode, category->fallbackSvgCode) }\n': SkillLogosQueryResult;
     '\n  *[ _type == "skillCategory"] | order(order asc)\n': ListSkillCategoriesQueryResult;
     '\n  *[_type == "profile" && _id == "profile"][0] {\n    fullName,\n    shortName,\n    nickname,\n    jobTitle,\n    headline,\n    location,\n    terminal,\n    photo {\n      alt,\n      crop,\n      hotspot,\n      asset->{ _id, metadata { lqip, dimensions { width, height } } }\n    },\n    nameVariants,\n    tagline,\n    lead,\n    aboutTitle,\n    roles,\n    bio,\n    cardFlavor,\n    tatakae {\n      title,\n      lede,\n      facts,\n      files[] {\n        _key,\n        codename,\n        name,\n        status,\n        since,\n        accessKey,\n        summary,\n        "skills": skills[]->{ _id, name }\n      }\n    },\n    contactTitle,\n    contactInvite,\n    email,\n    "resume": { "en": resume.en.asset->url, "pt": resume.pt.asset->url },\n    socials[] { _key, platform, url, handle, blurb, inContact, inHero },\n    projectsIntro,\n    experiencesIntro,\n    skillsIntro,\n    seoDescription,\n    shareTagline,\n    pageDescriptions,\n    quote,\n    quoteCredit,\n    footerTagline,\n    "knowsAbout": *[_type == "skill" && proficiency in ["advanced", "expert"]] | order(name asc).name\n  }\n': ProfileQueryResult;
   }
