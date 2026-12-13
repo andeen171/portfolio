@@ -41,3 +41,62 @@ jobs:
         run: yarn typecheck
         env:
           SKIP_ENV_VALIDATION: '1'
+
+  lighthouse:
+    name: Build and Lighthouse
+    runs-on: ubuntu-latest
+    env:
+      # Public values: the browser bundle carries them anyway, and the
+      # production dataset is readable without a token.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: tqf4qtls
+      NEXT_PUBLIC_SANITY_DATASET: production
+      NEXT_PUBLIC_SANITY_API_VERSION: '2023-05-03'
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Enable Corepack (Yarn 4)
+        run: corepack enable
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install
+        run: yarn install --immutable
+
+      - name: Build
+        run: yarn build
+
+      # How many bytes each page sends before any JS or image: the number
+      # TTK-1242 is about. Shown on the run's summary page.
+      - name: Page weight
+        run: |
+          yarn start > /tmp/next.log 2>&1 &
+          npx --yes wait-on@8 --timeout 60000 http://localhost:3000/
+          {
+            echo '### Page weight (HTML, uncompressed)'
+            echo
+            echo '| Page | Bytes |'
+            echo '| ---- | ----: |'
+            for page in / /pt-BR /projects /experiences /skills; do
+              echo "| \`$page\` | $(curl -s "http://localhost:3000$page" | wc -c) |"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          kill %1
+
+      # Mobile emulation, median of 3 runs. The performance floors in
+      # lighthouserc.json are today's scores less a margin for runner noise,
+      # so a PR that makes things worse goes red; raise them as pages get
+      # lighter (TTK-1242).
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          retention-days: 14
