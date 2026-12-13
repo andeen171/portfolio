@@ -82,9 +82,13 @@ jobs:
             for page in / /pt-BR /projects /experiences /skills; do
               echo "| \`$page\` | $(curl -s "http://localhost:3000$page" | wc -c) |"
             done
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           kill %1
 
+      # Mobile emulation, median of 3 runs. The performance floors in
+      # lighthouserc.json are today's scores less a margin for runner noise,
+      # so a PR that makes things worse goes red; raise them as pages get
+      # lighter (TTK-1242).
       - name: Lighthouse
         run: npx --yes @lhci/cli@0.15.1 autorun
 
@@ -94,4 +98,5 @@ jobs:
         with:
           name: lighthouse-reports
           path: .lighthouseci/
+          include-hidden-files: true
           retention-days: 14
