@@ -6,6 +6,7 @@ import ProjectsSection from '@/components/projects/ProjectsSection';
 import SkillsSection from '@/components/skills/SkillsSection';
 import { getProfile } from '@/lib/getProfile';
 import { type AppLocale, sanityLang } from '@/lib/profile';
+import { topSkillsPerCategory } from '@/lib/skillSort';
 import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import {
   heroQuery,
@@ -19,6 +20,9 @@ import {
 // to them. scroll-margin keeps a jumped-to section clear of the fixed header,
 // which grows from 56px to 68px at `sm`.
 const anchor = 'scroll-mt-16 sm:scroll-mt-20';
+
+// The home shows each category's strongest few; /skills has the whole deck.
+const SKILLS_PER_CATEGORY = 3;
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -45,11 +49,14 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
         <ExperiencesSection experiences={experiences} intro={profile.intros.experiences} />
       </section>
       <section id="skills" className={anchor}>
-        {/* The deck goes out without its logos, the bulk of its weight: the
-            section fetches them after load (useSkillLogos). /skills keeps
-            them inline, since there the cards are the first thing you see. */}
+        {/* A short hand of the deck, sent without its logos: the section
+            fetches them after load (useSkillLogos). /skills keeps the full
+            deck with the logos inline, since there the cards come first. */}
         <SkillsSection
-          skills={skills.map((skill) => ({ ...skill, svgCode: null }))}
+          skills={topSkillsPerCategory(skills, SKILLS_PER_CATEGORY).map((skill) => ({
+            ...skill,
+            svgCode: null,
+          }))}
           categories={skillCategories}
         />
       </section>

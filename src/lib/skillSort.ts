@@ -35,3 +35,24 @@ export function sortSkills<T extends Skill>(skills: readonly T[], sort: SkillSor
       return [...skills].sort((a, b) => byProficiency(a, b) || byYears(a, b) || byName(a, b));
   }
 }
+
+/**
+ * The home's hand of the deck: each category's strongest few, by proficiency
+ * and then years (the `proficiency` sort), in the query's category order. The
+ * full deck lives on /skills.
+ */
+export function topSkillsPerCategory<T extends Skill>(
+  skills: readonly T[],
+  perCategory: number
+): T[] {
+  const groups = new Map<string, T[]>();
+  for (const skill of skills) {
+    const key = skill.category?._id ?? '';
+    const group = groups.get(key);
+    if (group) group.push(skill);
+    else groups.set(key, [skill]);
+  }
+  return [...groups.values()].flatMap((group) =>
+    sortSkills(group, 'proficiency').slice(0, perCategory)
+  );
+}
