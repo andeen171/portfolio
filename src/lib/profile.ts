@@ -82,6 +82,9 @@ type Localized = { _key: string; value?: string }[] | null | undefined;
 
 const KEYS: Record<AppLocale, string> = { 'en-US': 'en', 'pt-BR': 'pt' };
 
+/** The `$lang` param of the list queries: the visitor's language key in Sanity. */
+export const sanityLang = (locale: AppLocale) => KEYS[locale] ?? KEYS['en-US'];
+
 /** The value in the visitor's language, else the first one filled in. */
 export function pick(field: Localized, locale: AppLocale): string {
   if (!field?.length) return '';

@@ -69,7 +69,7 @@ const TAG_BASE =
  *  {@link SkillCardFront}. Shared by the grid card and the viewer. */
 export function useCardLook(skill: Skill): { tier?: RarityTier; style: React.CSSProperties } {
   const accent = (skill.accentColor ?? skill.category?.accentColor ?? 'lavender') as Accent;
-  const svgCode = skill.svgCode ?? skill.category?.fallbackSvgCode;
+  const svgCode = skill.svgCode;
   // Scanning the SVG source is cheap but not free, and it never changes for a
   // given skill.
   const tint = useMemo(() => logoTint(dominantLogoHsl(svgCode)), [svgCode]);
@@ -101,7 +101,7 @@ export const SkillCardFront = ({ skill, tier }: { skill: Skill; tier?: RarityTie
   // Optional in Sanity, and may be missing from either language.
   const flavorText = getLocalizedValue(skill.flavorText, locale)?.trim();
   const categoryName = skill.category ? getLocalizedValue(skill.category.name, locale) : undefined;
-  const svgCode = skill.svgCode ?? skill.category?.fallbackSvgCode;
+  const svgCode = skill.svgCode;
   const tags = skill.tags ?? [];
   const shownTags = fitTags(tags);
   const hiddenTags = tags.length - shownTags.length;

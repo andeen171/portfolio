@@ -4,7 +4,7 @@ import SkillsExplorer from '@/components/skills/SkillsExplorer';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { getProfile } from '@/lib/getProfile';
 import { pageMetadata } from '@/lib/metadata';
-import type { AppLocale } from '@/lib/profile';
+import { type AppLocale, sanityLang } from '@/lib/profile';
 import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import { listSkillCategoriesQuery, listSkillsQuery } from '@/sanity/queries';
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SkillsPage({ params }: Props) {
   const { locale } = await params;
   const [skills, categories] = await Promise.all([
-    client.fetch(listSkillsQuery, {}, sanityFetchOptions),
+    client.fetch(listSkillsQuery, { lang: sanityLang(locale as AppLocale) }, sanityFetchOptions),
     client.fetch(listSkillCategoriesQuery, {}, sanityFetchOptions),
   ]);
   const [t, tMeta, profile] = await Promise.all([
