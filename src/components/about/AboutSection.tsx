@@ -111,8 +111,10 @@ const AboutSection: React.FC<AboutSectionProps> = ({ current }) => {
         />
 
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+          {/* The roles line titles the text under it: the body's own typeface,
+              a size up from it, and close above it. */}
           {roles.length > 0 && (
-            <p className="font-nf text-lg font-semibold sm:text-xl">
+            <p className="text-xl font-bold tracking-tight sm:text-2xl">
               <span className="sr-only">
                 {/* Semicolons: a role may contain a comma of its own
                   ("Full-stack, backend at heart"). */}
@@ -144,7 +146,7 @@ const AboutSection: React.FC<AboutSectionProps> = ({ current }) => {
               canCollapse ? { maxHeight: isExpanded ? heights.full : heights.collapsed } : undefined
             }
             className={cn(
-              'mt-8 overflow-hidden transition-[max-height] duration-500 ease-in-out motion-reduce:transition-none',
+              'mt-4 sm:mt-6 overflow-hidden transition-[max-height] duration-500 ease-in-out motion-reduce:transition-none',
               // Fade the cut line into whatever is behind (the starfield),
               // rather than painting a band of base colour over it.
               clamped &&
