@@ -5,7 +5,7 @@ import ContactSection from '@/components/home/ContactSection';
 import ProjectsSection from '@/components/projects/ProjectsSection';
 import SkillsSection from '@/components/skills/SkillsSection';
 import { getProfile } from '@/lib/getProfile';
-import type { AppLocale } from '@/lib/profile';
+import { type AppLocale, sanityLang } from '@/lib/profile';
 import { client, sanityFetchOptions } from '@/sanity/lib/client';
 import {
   heroQuery,
@@ -22,12 +22,13 @@ const anchor = 'scroll-mt-16 sm:scroll-mt-20';
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const lang = { lang: sanityLang(locale as AppLocale) };
   const [profile, hero, experiences, projects, skills, skillCategories] = await Promise.all([
     getProfile(locale as AppLocale),
     client.fetch(heroQuery, {}, sanityFetchOptions),
     client.fetch(previewExperiencesQuery, {}, sanityFetchOptions),
-    client.fetch(previewProjectsQuery, {}, sanityFetchOptions),
-    client.fetch(listSkillsQuery, {}, sanityFetchOptions),
+    client.fetch(previewProjectsQuery, lang, sanityFetchOptions),
+    client.fetch(listSkillsQuery, lang, sanityFetchOptions),
     client.fetch(listSkillCategoriesQuery, {}, sanityFetchOptions),
   ]);
 
@@ -44,7 +45,13 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
         <ExperiencesSection experiences={experiences} intro={profile.intros.experiences} />
       </section>
       <section id="skills" className={anchor}>
-        <SkillsSection skills={skills} categories={skillCategories} />
+        {/* The deck goes out without its logos, the bulk of its weight: the
+            section fetches them after load (useSkillLogos). /skills keeps
+            them inline, since there the cards are the first thing you see. */}
+        <SkillsSection
+          skills={skills.map((skill) => ({ ...skill, svgCode: null }))}
+          categories={skillCategories}
+        />
       </section>
       <section id="contact" className={anchor}>
         <ContactSection profile={profile} />

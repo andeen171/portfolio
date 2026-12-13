@@ -16,6 +16,7 @@ import { Link } from '@/i18n/routing';
 import type { ListSkillCategoriesQueryResult, ListSkillsQueryResult } from '@/sanity/types';
 import CategoryChips from './CategoryChips';
 import SkillItem from './SkillItem';
+import { useSkillLogos } from './useSkillLogos';
 
 // One card per ~80% of a phone screen (so the next one peeks in), then 2/3/4
 // across. The card itself is fluid up to its max width, so it always fits.
@@ -33,11 +34,6 @@ const SkillsSection: React.FC<Props> = ({ skills, categories }) => {
   const [activeCategory, setActiveCategory] = useState<string | null>(
     () => categories[0]?._id ?? null
   );
-
-  const filtered = useMemo(() => {
-    if (!activeCategory) return skills;
-    return skills.filter((skill) => skill.category?._id === activeCategory);
-  }, [skills, activeCategory]);
 
   // The cards are dealt when the section scrolls into view, not on page load
   // far above it, where the animation would play to nobody. A category
@@ -66,6 +62,17 @@ const SkillsSection: React.FC<Props> = ({ skills, categories }) => {
       section.removeEventListener('focusin', deal);
     };
   }, []);
+
+  // The page arrives without the logos (see the home page); they fill in
+  // after load, long before anyone scrolls this far.
+  const logos = useSkillLogos(dealt);
+  const filtered = useMemo(() => {
+    const inCategory = activeCategory
+      ? skills.filter((skill) => skill.category?._id === activeCategory)
+      : skills;
+    if (!logos) return inCategory;
+    return inCategory.map((skill) => ({ ...skill, svgCode: logos[skill._id] ?? skill.svgCode }));
+  }, [skills, activeCategory, logos]);
 
   return (
     <div ref={sectionRef} data-deal={dealt ? 'dealt' : 'waiting'} className="py-24 sm:py-32">
