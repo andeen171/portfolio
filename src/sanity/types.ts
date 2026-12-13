@@ -403,85 +403,71 @@ type ArrayOf<T> = Array<
 
 // Source: src/sanity/queries.ts
 // Variable: listProjectsQuery
-// Query: *[_type == "project"] {    ...,    skills[]->  } | order(date desc)
+// Query: *[_type == "project"] {    _id,    "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0]),    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),    images,    url,    repo,    classified,    dossierFile,    date,    skills[]->{ _id, name, svgCode }  } | order(date desc)
 export type ListProjectsQueryResult = Array<{
   _id: string;
-  _type: 'project';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: InternationalizedArrayString;
-  description?: InternationalizedArrayString;
-  images?: Array<{
+  name: Array<
+    {
+      _key: string;
+    } & InternationalizedArrayStringValue
+  > | null;
+  description: Array<
+    {
+      _key: string;
+    } & InternationalizedArrayStringValue
+  > | null;
+  images: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     _type: 'image';
     _key: string;
-  }>;
-  url?: string;
-  repo?: string;
-  classified?: boolean;
-  dossierFile?: string;
-  date?: string;
+  }> | null;
+  url: string | null;
+  repo: string | null;
+  classified: boolean | null;
+  dossierFile: string | null;
+  date: string | null;
   skills: Array<{
     _id: string;
-    _type: 'skill';
-    _createdAt: string;
-    _updatedAt: string;
-    _rev: string;
-    name?: string;
-    description?: InternationalizedArrayString;
-    flavorText?: InternationalizedArrayString;
-    category?: SkillCategoryReference;
-    accentColor?: 'green' | 'lavender' | 'peach' | 'pink' | 'sky' | 'teal';
-    tags?: Array<string>;
-    proficiency?: 'advanced' | 'beginner' | 'expert' | 'intermediate';
-    yearsOfExperience?: number;
-    svgCode?: string;
+    name: string | null;
+    svgCode: string | null;
   }> | null;
 }>;
 
 // Source: src/sanity/queries.ts
 // Variable: previewProjectsQuery
-// Query: *[_type == "project" && classified != true] {    ...,    skills[]->  } | order(date desc)[0..2]
+// Query: *[_type == "project" && classified != true] {    _id,    "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0]),    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),    images,    url,    repo,    classified,    dossierFile,    date,    skills[]->{ _id, name, svgCode }  } | order(date desc)[0..2]
 export type PreviewProjectsQueryResult = Array<{
   _id: string;
-  _type: 'project';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: InternationalizedArrayString;
-  description?: InternationalizedArrayString;
-  images?: Array<{
+  name: Array<
+    {
+      _key: string;
+    } & InternationalizedArrayStringValue
+  > | null;
+  description: Array<
+    {
+      _key: string;
+    } & InternationalizedArrayStringValue
+  > | null;
+  images: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     _type: 'image';
     _key: string;
-  }>;
-  url?: string;
-  repo?: string;
-  classified?: boolean;
-  dossierFile?: string;
-  date?: string;
+  }> | null;
+  url: string | null;
+  repo: string | null;
+  classified: boolean | null;
+  dossierFile: string | null;
+  date: string | null;
   skills: Array<{
     _id: string;
-    _type: 'skill';
-    _createdAt: string;
-    _updatedAt: string;
-    _rev: string;
-    name?: string;
-    description?: InternationalizedArrayString;
-    flavorText?: InternationalizedArrayString;
-    category?: SkillCategoryReference;
-    accentColor?: 'green' | 'lavender' | 'peach' | 'pink' | 'sky' | 'teal';
-    tags?: Array<string>;
-    proficiency?: 'advanced' | 'beginner' | 'expert' | 'intermediate';
-    yearsOfExperience?: number;
-    svgCode?: string;
+    name: string | null;
+    svgCode: string | null;
   }> | null;
 }>;
 
@@ -545,33 +531,34 @@ export type HeroQueryResult = {
 
 // Source: src/sanity/queries.ts
 // Variable: listSkillsQuery
-// Query: *[ _type == "skill"] {    ...,    category->  } | order(category->order asc, name asc)
+// Query: *[_type == "skill"] {    _id,    name,    accentColor,    tags,    proficiency,    yearsOfExperience,    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),    "flavorText": select(count(flavorText[_key == $lang && value != ""]) > 0 => flavorText[_key == $lang], flavorText[value != ""][0..0]),    "svgCode": coalesce(svgCode, category->fallbackSvgCode),    category->{      _id,      accentColor,      "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0])    }  } | order(category->order asc, name asc)
 export type ListSkillsQueryResult = Array<{
   _id: string;
-  _type: 'skill';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  description?: InternationalizedArrayString;
-  flavorText?: InternationalizedArrayString;
+  name: string | null;
+  accentColor: 'green' | 'lavender' | 'peach' | 'pink' | 'sky' | 'teal' | null;
+  tags: Array<string> | null;
+  proficiency: 'advanced' | 'beginner' | 'expert' | 'intermediate' | null;
+  yearsOfExperience: number | null;
+  description: Array<
+    {
+      _key: string;
+    } & InternationalizedArrayStringValue
+  > | null;
+  flavorText: Array<
+    {
+      _key: string;
+    } & InternationalizedArrayStringValue
+  > | null;
+  svgCode: string | null;
   category: {
     _id: string;
-    _type: 'skillCategory';
-    _createdAt: string;
-    _updatedAt: string;
-    _rev: string;
-    name?: InternationalizedArrayString;
-    slug?: Slug;
-    accentColor?: 'green' | 'lavender' | 'peach' | 'pink' | 'sky' | 'teal';
-    order?: number;
-    fallbackSvgCode?: string;
+    accentColor: 'green' | 'lavender' | 'peach' | 'pink' | 'sky' | 'teal' | null;
+    name: Array<
+      {
+        _key: string;
+      } & InternationalizedArrayStringValue
+    > | null;
   } | null;
-  accentColor?: 'green' | 'lavender' | 'peach' | 'pink' | 'sky' | 'teal';
-  tags?: Array<string>;
-  proficiency?: 'advanced' | 'beginner' | 'expert' | 'intermediate';
-  yearsOfExperience?: number;
-  svgCode?: string;
 }>;
 
 // Source: src/sanity/queries.ts
@@ -695,12 +682,12 @@ export type ProfileQueryResult = {
 import '@sanity/client';
 declare module '@sanity/client' {
   interface SanityQueries {
-    '\n  *[_type == "project"] {\n    ...,\n    skills[]->\n  } | order(date desc)\n': ListProjectsQueryResult;
-    '\n  *[_type == "project" && classified != true] {\n    ...,\n    skills[]->\n  } | order(date desc)[0..2]\n': PreviewProjectsQueryResult;
+    '\n  *[_type == "project"] {\n    _id,\n    "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0]),\n    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),\n    images,\n    url,\n    repo,\n    classified,\n    dossierFile,\n    date,\n    skills[]->{ _id, name, svgCode }\n  } | order(date desc)\n': ListProjectsQueryResult;
+    '\n  *[_type == "project" && classified != true] {\n    _id,\n    "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0]),\n    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),\n    images,\n    url,\n    repo,\n    classified,\n    dossierFile,\n    date,\n    skills[]->{ _id, name, svgCode }\n  } | order(date desc)[0..2]\n': PreviewProjectsQueryResult;
     '\n  *[_type == "experience"] {\n    ...,\n    skills[]->{ _id, name }\n  } | order(endDate desc)\n': ListExperiencesQueryResult;
     '\n  *[_type == "experience"] {\n    ...,\n    skills[]->{ _id, name }\n  } | order(endDate desc)[0..2]\n': PreviewExperiencesQueryResult;
     '\n  {\n    "current": *[_type == "experience" && !defined(endDate)] | order(startDate desc) {\n      _id,\n      title,\n      company,\n      startDate\n    },\n    "careerStart": *[_type == "experience"] | order(startDate asc)[0].startDate,\n    "projectCount": count(*[_type == "project"]),\n    "skillCount": count(*[_type == "skill"]),\n    "companyCount": count(array::unique(*[_type == "experience"].company))\n  }\n': HeroQueryResult;
-    '\n  *[ _type == "skill"] {\n    ...,\n    category->\n  } | order(category->order asc, name asc)\n': ListSkillsQueryResult;
+    '\n  *[_type == "skill"] {\n    _id,\n    name,\n    accentColor,\n    tags,\n    proficiency,\n    yearsOfExperience,\n    "description": select(count(description[_key == $lang && value != ""]) > 0 => description[_key == $lang], description[value != ""][0..0]),\n    "flavorText": select(count(flavorText[_key == $lang && value != ""]) > 0 => flavorText[_key == $lang], flavorText[value != ""][0..0]),\n    "svgCode": coalesce(svgCode, category->fallbackSvgCode),\n    category->{\n      _id,\n      accentColor,\n      "name": select(count(name[_key == $lang && value != ""]) > 0 => name[_key == $lang], name[value != ""][0..0])\n    }\n  } | order(category->order asc, name asc)\n': ListSkillsQueryResult;
     '\n  *[ _type == "skillCategory"] | order(order asc)\n': ListSkillCategoriesQueryResult;
     '\n  *[_type == "profile" && _id == "profile"][0] {\n    fullName,\n    shortName,\n    nickname,\n    jobTitle,\n    headline,\n    location,\n    terminal,\n    photo {\n      alt,\n      crop,\n      hotspot,\n      asset->{ _id, metadata { lqip, dimensions { width, height } } }\n    },\n    nameVariants,\n    tagline,\n    lead,\n    aboutTitle,\n    roles,\n    bio,\n    cardFlavor,\n    tatakae {\n      title,\n      lede,\n      facts,\n      files[] {\n        _key,\n        codename,\n        name,\n        status,\n        since,\n        accessKey,\n        summary,\n        "skills": skills[]->{ _id, name }\n      }\n    },\n    contactTitle,\n    contactInvite,\n    email,\n    "resume": { "en": resume.en.asset->url, "pt": resume.pt.asset->url },\n    socials[] { _key, platform, url, handle, blurb, inContact, inHero },\n    projectsIntro,\n    experiencesIntro,\n    skillsIntro,\n    seoDescription,\n    shareTagline,\n    pageDescriptions,\n    quote,\n    quoteCredit,\n    footerTagline,\n    "knowsAbout": *[_type == "skill" && proficiency in ["advanced", "expert"]] | order(name asc).name\n  }\n': ProfileQueryResult;
   }

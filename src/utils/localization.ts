@@ -16,7 +16,9 @@ function getLanguageKey(language: 'en-US' | 'pt-BR') {
  * @returns The localized value for the current language, or the first value as fallback
  */
 function getLocalizedValue(
-  field: InternationalizedArrayString | undefined,
+  // The list queries hand over only the visitor's language, or null when
+  // the field was never filled in.
+  field: InternationalizedArrayString | null | undefined,
   language: 'en-US' | 'pt-BR'
 ): string {
   if (!field || !Array.isArray(field) || field.length === 0) {
