@@ -34,8 +34,6 @@ This is a multilingual portfolio website built with **Next.js 16**, **TypeScript
 ### State Management & Utilities
 - **Zustand** (v5.0.10) for global state
 - **Zod** (v4.3.5) for schema validation and environment variables
-- **SuperJSON** (v2.2.6) for data serialization
-- **dotenv** for environment configuration
 
 ### Development Tools
 - **Biome** for linting and formatting (replaces ESLint/Prettier)
