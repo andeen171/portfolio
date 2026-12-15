@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/carousel';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { Link } from '@/i18n/routing';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 import type { ListSkillCategoriesQueryResult, ListSkillsQueryResult } from '@/sanity/types';
 import CategoryChips from './CategoryChips';
 import SkillItem from './SkillItem';
@@ -22,12 +23,18 @@ import { useSkillLogos } from './useSkillLogos';
 // across. The card itself is fluid up to its max width, so it always fits.
 const SLIDE = 'basis-[80%] min-[480px]:basis-[60%] sm:basis-1/2 md:basis-1/3 xl:basis-1/4';
 
+// Below `md` a row holds at most two cards, so a short hand reads better.
+const WIDE = '(min-width: 768px)';
+
 type Props = {
   skills: ListSkillsQueryResult;
   categories: ListSkillCategoriesQueryResult;
+  /** Cards per category below `md`; the rest of each category's hand shows
+   *  from `md` up. Every card is still in the page: this only hides some. */
+  narrowCount?: number;
 };
 
-const SkillsSection: React.FC<Props> = ({ skills, categories }) => {
+const SkillsSection: React.FC<Props> = ({ skills, categories, narrowCount }) => {
   const t = useTranslations('skills');
   const intro = useProfile().intros.skills;
   // No "All" here — the carousel is always a single category, defaulting to the first one.
@@ -66,13 +73,17 @@ const SkillsSection: React.FC<Props> = ({ skills, categories }) => {
   // The page arrives without the logos (see the home page); they fill in
   // after load, long before anyone scrolls this far.
   const logos = useSkillLogos(dealt);
+  // The server renders the desktop hand; a phone trims it on hydration,
+  // long before anyone scrolls down here.
+  const wide = useMediaQuery(WIDE, true);
+  const limit = wide || narrowCount === undefined ? Number.POSITIVE_INFINITY : narrowCount;
   const filtered = useMemo(() => {
-    const inCategory = activeCategory
-      ? skills.filter((skill) => skill.category?._id === activeCategory)
-      : skills;
+    const inCategory = (
+      activeCategory ? skills.filter((skill) => skill.category?._id === activeCategory) : skills
+    ).slice(0, limit);
     if (!logos) return inCategory;
     return inCategory.map((skill) => ({ ...skill, svgCode: logos[skill._id] ?? skill.svgCode }));
-  }, [skills, activeCategory, logos]);
+  }, [skills, activeCategory, logos, limit]);
 
   return (
     <div ref={sectionRef} data-deal={dealt ? 'dealt' : 'waiting'} className="py-24 sm:py-32">
@@ -96,7 +107,7 @@ const SkillsSection: React.FC<Props> = ({ skills, categories }) => {
             cards can extend past the container edge under the fade mask, and
             the vertical padding leaves room for an active card's lift. */}
         <Carousel
-          key={activeCategory ?? 'all'}
+          key={`${activeCategory ?? 'all'}-${filtered.length}`}
           label={t('carouselLabel')}
           roleDescription={t('carouselRole')}
           opts={{
@@ -117,7 +128,10 @@ const SkillsSection: React.FC<Props> = ({ skills, categories }) => {
           }}
           className="-mx-6 mt-12 px-6 sm:mt-14 lg:mt-16"
         >
-          <CarouselContent className="py-10">
+          {/* A hand shorter than the row (a narrow category, a wide screen)
+              sits centred; once it overflows, `safe` falls back to start so
+              the carousel still scrolls from the first card. */}
+          <CarouselContent className="justify-center-safe py-10">
             {filtered.map((skill, i) => (
               <CarouselItem key={skill._id} className={SLIDE}>
                 <div
