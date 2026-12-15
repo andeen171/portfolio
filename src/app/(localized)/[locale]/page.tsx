@@ -22,7 +22,10 @@ import {
 const anchor = 'scroll-mt-16 sm:scroll-mt-20';
 
 // The home shows each category's strongest few; /skills has the whole deck.
-const SKILLS_PER_CATEGORY = 3;
+// Five fill a desktop row (four cards across at xl, three at md) with one
+// more to scroll to; phones show fewer of them (SkillsSection's `narrowCount`).
+const SKILLS_PER_CATEGORY = 5;
+const SKILLS_PER_CATEGORY_NARROW = 3;
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -58,6 +61,7 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
             svgCode: null,
           }))}
           categories={skillCategories}
+          narrowCount={SKILLS_PER_CATEGORY_NARROW}
         />
       </section>
       <section id="contact" className={anchor}>
